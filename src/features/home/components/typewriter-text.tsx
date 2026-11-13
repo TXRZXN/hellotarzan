@@ -22,12 +22,23 @@ export default function TypewriterText({
   const [isStarted, setIsStarted] = useState(false)
 
   useEffect(() => {
+    if (
+      typeof window !== "undefined" &&
+      typeof window.matchMedia === "function" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      setDisplayText(text)
+      setIsStarted(true)
+      if (onComplete) onComplete()
+      return
+    }
+
     const startTimer = setTimeout(() => {
       setIsStarted(true)
     }, delay)
 
     return () => clearTimeout(startTimer)
-  }, [delay])
+  }, [delay, text, onComplete])
 
   useEffect(() => {
     if (!isStarted) return

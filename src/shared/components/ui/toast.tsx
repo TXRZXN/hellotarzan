@@ -37,24 +37,26 @@ export function Toast({
       role={isError ? "alert" : "status"}
       aria-live="polite"
       className={cn(
-        "fixed bottom-6 right-6 z-50 flex items-center gap-3 px-4 py-3 rounded-xl shadow-xl border backdrop-blur-md transition-all duration-300 animate-slide-in-right",
-        isSuccess && "bg-white/95 dark:bg-gray-900/95 border-green-500/30 text-gray-900 dark:text-gray-100",
-        isError && "bg-white/95 dark:bg-gray-900/95 border-red-500/30 text-gray-900 dark:text-gray-100",
-        type === "info" && "bg-white/95 dark:bg-gray-900/95 border-blue-500/30 text-gray-900 dark:text-gray-100"
+        "fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:bottom-6 z-50 flex items-center justify-between sm:justify-start gap-3 px-4 py-3.5 rounded-2xl shadow-xl border backdrop-blur-md transition-all duration-300 animate-slide-in-right sm:max-w-md",
+        isSuccess && "canopy-glass bg-background/95 border-emerald-500/30 text-foreground",
+        isError && "canopy-glass bg-background/95 border-rose-500/30 text-foreground",
+        type === "info" && "canopy-glass bg-background/95 border-teal-500/30 text-foreground"
       )}
     >
-      {isSuccess && (
-        <CheckCircle2 className="h-5 w-5 text-green-500 shrink-0" />
-      )}
-      {isError && (
-        <AlertCircle className="h-5 w-5 text-red-500 shrink-0" />
-      )}
-      <p className="text-sm font-medium leading-snug">{message}</p>
+      <div className="flex items-center gap-3">
+        {isSuccess && (
+          <CheckCircle2 className="h-5 w-5 text-emerald-500 shrink-0" />
+        )}
+        {isError && (
+          <AlertCircle className="h-5 w-5 text-rose-500 shrink-0" />
+        )}
+        <p className="text-xs sm:text-sm font-medium leading-snug">{message}</p>
+      </div>
       <button
         type="button"
         onClick={onClose}
         aria-label="Close notification"
-        className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 transition-colors cursor-pointer ml-2"
+        className="text-muted-foreground hover:text-foreground transition-colors cursor-pointer ml-2 shrink-0 p-1 rounded-lg hover:bg-emerald-500/10"
       >
         <X className="h-4 w-4" />
       </button>

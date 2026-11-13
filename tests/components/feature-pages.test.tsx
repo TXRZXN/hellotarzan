@@ -42,10 +42,20 @@ describe('Feature Page Views', () => {
     expect(screen.getByText('Schematic Application')).toBeInTheDocument()
   })
 
-  it('renders SkillsPage view with all sections', () => {
+  it('renders SkillsPage view and switches between matrix and compact views', () => {
     render(<SkillsPage />)
     expect(screen.getByText('Skills & Technologies')).toBeInTheDocument()
     expect(screen.getByText('All Skills Overview')).toBeInTheDocument()
+
+    // Switch to Compact Tags
+    const compactBtn = screen.getByRole('button', { name: /Compact Tags/i })
+    fireEvent.click(compactBtn)
+    expect(screen.getAllByText(/MODULES/i).length).toBeGreaterThan(0)
+
+    // Switch back to Matrix View
+    const matrixBtn = screen.getByRole('button', { name: /Matrix View/i })
+    fireEvent.click(matrixBtn)
+    expect(screen.getAllByText(/ITEMS/i).length).toBeGreaterThan(0)
   })
 
   it('renders ContactPage view', () => {

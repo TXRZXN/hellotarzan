@@ -49,5 +49,10 @@ describe('ProjectWidget', () => {
     fireEvent.click(buttons[1])
     // Click prev button
     fireEvent.click(buttons[0])
+
+    // Test mouse enter / leave pause behavior
+    const gallery = screen.getByLabelText(/Test Project image gallery/i)
+    fireEvent.mouseEnter(gallery)
+    fireEvent.mouseLeave(gallery)
   })
 })

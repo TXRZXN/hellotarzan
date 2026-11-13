@@ -13,10 +13,21 @@ export default function StaggerText({ text, delay = 0, staggerDelay = 100, class
   const [visibleChars, setVisibleChars] = useState<boolean[]>(new Array(text.length).fill(false))
 
   useEffect(() => {
+    // Immediate reveal if user prefers reduced motion
+    if (
+      typeof window !== "undefined" &&
+      typeof window.matchMedia === "function" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      setVisibleChars(new Array(text.length).fill(true))
+      return
+    }
+
     const chars = text.split("")
+    const timers: NodeJS.Timeout[] = []
 
     chars.forEach((_, index) => {
-      setTimeout(
+      const timer = setTimeout(
         () => {
           setVisibleChars((prev) => {
             const newVisible = [...prev]
@@ -26,7 +37,12 @@ export default function StaggerText({ text, delay = 0, staggerDelay = 100, class
         },
         delay + index * staggerDelay,
       )
+      timers.push(timer)
     })
+
+    return () => {
+      timers.forEach((timer) => clearTimeout(timer))
+    }
   }, [text, delay, staggerDelay])
 
   return (

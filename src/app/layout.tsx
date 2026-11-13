@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     template: "%s | Hello Tarzan",
   },
   description:
-    "Web and Mobile Application Developer, specialized in Dart, C#, Next.js, React, and Tailwind, with experience in building trading indicators and strategies.",
+    "Software Systems Developer & Quantitative Trader, specialized in C#, Next.js, React, Flutter, and algorithmic trading strategies (Pine Script v5 & MQL5).",
   alternates: { canonical: "/" },
   openGraph: {
     siteName: "Hello Tarzan",
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     url: "https://hellotarzan.vercel.app",
     title: "Hello Tarzan - Naruechat Buranasombat | Portfolio",
     description:
-      "Web and Mobile Application Developer, specialized in Dart, C#, Next.js, React, and Tailwind, with experience in building trading indicators and strategies.",
+      "Software Systems Developer & Quantitative Trader, specialized in C#, Next.js, React, Flutter, and algorithmic trading strategies.",
     images: [
       {
         url: "https://hellotarzan.vercel.app/og-image.jpg",
@@ -41,7 +41,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Naruechat Buranasombat | Portfolio",
     description:
-      "Web and Mobile Application Developer, specialized in Dart, C#, Next.js, React, and Tailwind, with experience in building trading indicators and strategies.",
+      "Software Systems Developer & Quantitative Trader, specialized in C#, Next.js, React, Flutter, and algorithmic trading strategies.",
     images: ["https://hellotarzan.vercel.app/og-image.jpg"],
   },
   robots: { index: true, follow: true },
@@ -51,6 +51,8 @@ export const metadata: Metadata = {
   keywords: [
     "Portfolio",
     "Naruechat Buranasombat",
+    "Quantitative Trader",
+    "Full Stack Developer",
     "Dart",
     "C#",
     "Next.js",
@@ -58,11 +60,8 @@ export const metadata: Metadata = {
     "Tailwind",
     "Flutter",
     "Pine Script",
-    "MQL4",
     "MQL5",
-    "Trading Strategy",
-    "Web Developer",
-    "Full Stack Developer",
+    "Algorithmic Trading",
     "Hello Tarzan",
   ],
   other: {
@@ -81,7 +80,7 @@ export default function RootLayout({
     "@type": "Person",
     name: "Hello Tarzan",
     url: "https://hellotarzan.vercel.app",
-    jobTitle: "Full-Stack Developer (Web & Mobile)",
+    jobTitle: "Software Systems Developer & Quantitative Trader",
     image: "https://hellotarzan.vercel.app/og-image.jpg",
     alternateName: "Hello Tarzan",
     sameAs: [
@@ -89,15 +88,15 @@ export default function RootLayout({
       "https://www.linkedin.com/in/naruechat-buranasombat/",
     ],
     knowsAbout: [
-      "Dart",
-      "C#",
       "Next.js",
       "React",
-      "Tailwind",
-      "Pine Script",
-      "MQL4",
-      "MQL5",
+      "TypeScript",
+      "C#",
       "Flutter",
+      "Pine Script",
+      "MQL5",
+      "Algorithmic Trading",
+      "Tailwind CSS",
     ],
   };
 
@@ -124,13 +123,21 @@ export default function RootLayout({
         />
         <ThemeProvider
           attribute="class"
-          defaultTheme="light"
+          defaultTheme="dark"
           enableSystem
           disableTransitionOnChange
         >
-          <div className="min-h-screen bg-white dark:bg-gray-900 transition-colors">
+          <div className="min-h-screen bg-background text-foreground transition-colors relative selection:bg-emerald-500/25 selection:text-emerald-300">
+            {/* Subtle Ambient Canopy Glow */}
+            <div
+              className="pointer-events-none fixed inset-0 z-0 overflow-hidden opacity-40 dark:opacity-20"
+              aria-hidden="true"
+            >
+              <div className="absolute -top-40 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-emerald-500/15 blur-[120px] rounded-full" />
+            </div>
+
             <Navigation />
-            <main className="pt-16">{children}</main>
+            <main className="relative z-10 pt-16">{children}</main>
           </div>
         </ThemeProvider>
       </body>

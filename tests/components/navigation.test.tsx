@@ -17,16 +17,16 @@ describe('Navigation component', () => {
     expect(screen.getByText('Contact')).toBeInTheDocument()
   })
 
-  it('toggles mobile menu on button click and closes when item is clicked', () => {
+  it('closes mobile menu on Escape key press', () => {
     render(<Navigation />)
 
     const buttons = screen.getAllByRole('button')
     const menuButton = buttons[buttons.length - 1]
     fireEvent.click(menuButton)
 
-    const aboutLinks = screen.getAllByText('About')
-    expect(aboutLinks.length).toBeGreaterThanOrEqual(2)
+    expect(screen.getAllByText('About').length).toBeGreaterThanOrEqual(2)
 
-    fireEvent.click(aboutLinks[1])
+    fireEvent.keyDown(window, { key: 'Escape' })
+    expect(screen.getAllByText('About').length).toBe(1)
   })
 })

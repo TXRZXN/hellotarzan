@@ -13,6 +13,15 @@ export default function AnimatedText({ text, delay = 0, className = "", animatio
   const [isVisible, setIsVisible] = useState(false)
 
   useEffect(() => {
+    if (
+      typeof window !== "undefined" &&
+      typeof window.matchMedia === "function" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      setIsVisible(true)
+      return
+    }
+
     const timer = setTimeout(() => {
       setIsVisible(true)
     }, delay)
