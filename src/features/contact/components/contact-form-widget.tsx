@@ -122,6 +122,9 @@ export default function ContactFormWidget({ contactInfo, showForm = true }: Cont
                     </>
                   )}
                 </Button>
+                <p className="text-xs text-gray-500 dark:text-gray-400 text-center mt-2">
+                  * ข้อมูลที่ท่านกรอกจะถูกใช้เพื่อการติดต่อกลับเท่านั้นตามนโยบายความเป็นส่วนตัว (PDPA Compliant)
+                </p>
               </form>
             </CardContent>
           </Card>

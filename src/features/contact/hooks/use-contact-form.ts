@@ -65,8 +65,7 @@ export function useContactForm() {
           message: errorMsg,
         })
       }
-    } catch (error) {
-      console.error(error)
+    } catch {
       setToast({
         isOpen: true,
         type: "error",

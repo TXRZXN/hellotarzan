@@ -13,6 +13,16 @@ const MAX_REQUESTS_PER_WINDOW = 3
 
 function isRateLimited(ip: string): boolean {
   const now = Date.now()
+
+  // Evict expired entries if Map size exceeds 1,000 to prevent unbounded memory growth
+  if (rateLimitMap.size > 1000) {
+    for (const [key, val] of rateLimitMap.entries()) {
+      if (now > val.resetAt) {
+        rateLimitMap.delete(key)
+      }
+    }
+  }
+
   const record = rateLimitMap.get(ip)
 
   if (!record || now > record.resetAt) {
@@ -108,8 +118,13 @@ export async function POST(request: Request) {
 
     return NextResponse.json({ success: true })
   } catch (error) {
-    console.error('Send email error:', error)
-    const errorMessage = error instanceof Error ? error.message : String(error)
-    return NextResponse.json({ success: false, error: errorMessage }, { status: 500 })
+    console.error('[SendEmailError]', error instanceof Error ? error.stack : error)
+    return NextResponse.json(
+      {
+        success: false,
+        error: 'เกิดข้อผิดพลาดในการส่งข้อความ กรุณาลองใหม่อีกครั้งในภายหลัง (Unable to send message)',
+      },
+      { status: 500 }
+    )
   }
 }

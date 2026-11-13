@@ -5,15 +5,18 @@ import { vi } from 'vitest'
 // Mock next/image
 vi.mock('next/image', () => ({
   __esModule: true,
-  default: ({ fill, priority, ...props }: any) => {
-    return React.createElement('img', props)
+  default: (props: React.ImgHTMLAttributes<HTMLImageElement> & { fill?: boolean; priority?: boolean }) => {
+    const imgProps = { ...props }
+    delete imgProps.fill
+    delete imgProps.priority
+    return React.createElement('img', imgProps)
   },
 }))
 
 // Mock next/link
 vi.mock('next/link', () => ({
   __esModule: true,
-  default: ({ children, href, ...rest }: any) => {
+  default: ({ children, href, ...rest }: React.AnchorHTMLAttributes<HTMLAnchorElement>) => {
     return React.createElement('a', { href, ...rest }, children)
   },
 }))

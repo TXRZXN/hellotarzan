@@ -3,7 +3,7 @@ import { render, screen } from '@testing-library/react'
 import { ThemeProvider } from '@/shared/components/theme-provider'
 
 vi.mock('next-themes', () => ({
-  ThemeProvider: ({ children }: any) => <div data-testid="theme-provider">{children}</div>,
+  ThemeProvider: ({ children }: { children?: React.ReactNode }) => <div data-testid="theme-provider">{children}</div>,
 }))
 
 describe('ThemeProvider component', () => {

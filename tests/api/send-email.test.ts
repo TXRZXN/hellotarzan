@@ -122,4 +122,31 @@ describe('/api/send-email route handler', () => {
     const json4 = await res4.json()
     expect(json4.success).toBe(false)
   })
+
+  it('returns safe sanitized 500 response on server or transport failure', async () => {
+    mockSendMail.mockRejectedValueOnce(new Error('SMTP Auth Credentials Failed: Secret leaked details'))
+
+    const req = new Request('http://localhost:3000/api/send-email', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'x-forwarded-for': '192.168.1.199',
+      },
+      body: JSON.stringify({
+        name: 'Tester',
+        email: 'tester@example.com',
+        subject: 'Trigger 500',
+        message: 'Hello',
+      }),
+    })
+
+    const res = await POST(req)
+    const json = await res.json()
+
+    expect(res.status).toBe(500)
+    expect(json.success).toBe(false)
+    // Verify internal error details are not exposed to the client
+    expect(json.error).not.toContain('Secret leaked details')
+    expect(json.error).toContain('เกิดข้อผิดพลาดในการส่งข้อความ')
+  })
 })
