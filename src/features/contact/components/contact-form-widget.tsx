@@ -95,7 +95,7 @@ export default function ContactFormWidget({
               <div className="space-y-1.5 text-xs text-muted-foreground">
                 <div className="flex items-center gap-2">
                   <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
-                  <span>Permanent Full-Stack / Mobile Systems Engineering</span>
+                  <span>Freelance Full-Stack Web &amp; Mobile Development</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 shrink-0" />

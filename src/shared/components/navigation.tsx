@@ -45,7 +45,7 @@ export default function Navigation() {
               aria-hidden="true"
             />
             <span className="font-mono font-bold tracking-tight text-foreground text-sm sm:text-base">
-              TXRZXN<span className="text-emerald-500 font-bold">_</span>
+              TXRZXN
             </span>
           </Link>
 

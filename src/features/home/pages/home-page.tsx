@@ -13,7 +13,7 @@ export default function HomePage() {
       icon: Cpu,
       value: "33+",
       label: "Tech Competencies",
-      detail: "C#, Next.js, Flutter, Cloud",
+      detail: "C#, Next.js, Flutter, SQL",
     },
     {
       icon: TrendingUp,

@@ -16,7 +16,7 @@ export default function AboutPage() {
           About Me
         </h1>
         <p className="text-base sm:text-lg text-muted-foreground leading-relaxed">
-          The intersection of rigorous full-stack software engineering, scalable cloud architectures, and algorithmic quantitative strategy.
+          The intersection of full-stack web engineering, cross-platform mobile applications, and algorithmic quantitative strategy.
         </p>
       </div>
 

@@ -9,13 +9,13 @@ export default function ContactPage() {
       <div className="text-center space-y-3 animate-fade-in max-w-3xl mx-auto">
         <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-700 dark:text-emerald-400 text-xs font-mono tracking-wide">
           <MessageSquare className="w-3.5 h-3.5 text-emerald-500" />
-          <span>DIRECT PIPELINE • CONSULTING & ROLES</span>
+          <span>DIRECT PIPELINE • FREELANCE &amp; CONSULTING</span>
         </div>
         <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-foreground">
           Contact Me
         </h1>
         <p className="text-base sm:text-lg text-muted-foreground leading-relaxed">
-          Open to senior engineering opportunities, contract systems architecture, and custom quantitative trading strategy developments.
+          Open to freelance software projects, technical consulting, and custom quantitative trading strategy developments.
         </p>
 
         {/* Executive SLA Badges */}
@@ -30,7 +30,7 @@ export default function ContactPage() {
           </div>
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/5 border border-emerald-500/15 text-foreground/80">
             <Zap className="w-3.5 h-3.5 text-emerald-500" />
-            <span>Direct Hiring &amp; Consult</span>
+            <span>Freelance &amp; Consulting</span>
           </div>
         </div>
       </div>

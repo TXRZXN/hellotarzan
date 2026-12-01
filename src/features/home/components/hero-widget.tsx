@@ -8,6 +8,7 @@ import { Download, Github, Linkedin, Mail, ArrowRight, Terminal, TrendingUp, Che
 import TypewriterText from "@/features/home/components/typewriter-text";
 import AnimatedText from "@/features/home/components/animated-text";
 import StaggerText from "@/features/home/components/stagger-text";
+import packageJson from "../../../../package.json";
 
 export interface HeroWidgetProps {
   name: string;
@@ -96,7 +97,7 @@ export default function HeroWidget({
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
               <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
             </span>
-            <span>SYSTEM ONLINE • AVAILABLE FOR HIRE</span>
+            <span>SYSTEM ONLINE • OPEN TO FREELANCE &amp; COLLABS</span>
           </div>
 
           {/* Headline Name */}
@@ -241,11 +242,10 @@ export default function HeroWidget({
                   className="object-cover object-bottom w-full h-full"
                 />
               </div>
-              <div className="space-y-1">
-                <div className="flex items-center gap-1.5 text-xs font-mono text-emerald-600 dark:text-emerald-400">
-                  <span>TXRZXN_CORE</span>
-                  <span>•</span>
-                  <span>v2.5.0</span>
+              <div className="flex-1 min-w-0 space-y-1">
+                <div className="flex items-center justify-between w-full gap-2 text-xs font-mono text-emerald-600 dark:text-emerald-400">
+                  <span>TXRZXN</span>
+                  <span>v{packageJson.version}</span>
                 </div>
                 <h3 className="font-bold text-foreground text-lg sm:text-xl tracking-tight">
                   Naruechat Buranasombat
